@@ -1,0 +1,18 @@
+{
+  "rest-api": {
+    "name": "REST API (Standard Express + MongoDB)",
+    "framework": "express",
+    "language": "javascript",
+    "database": "mongodb",
+    "modules": [],
+    "packageManager": "npm"
+  },
+  "auth-api": {
+    "name": "Auth API (Express + MongoDB + JWT)",
+    "framework": "express",
+    "language": "javascript",
+    "database": "mongodb",
+    "modules": ["jwt"],
+    "packageManager": "npm"
+  }
+}

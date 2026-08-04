@@ -1,11 +1,52 @@
 #!/usr/bin/env node
 
-// this is the entry point of the package. It will be used to run the commands from the command line. It will use commander to parse the commands and arguments. It will use the commands from the src/commands directory. It will use the utils from the src/utils directory. It will use the createNewProject function from the src/commands/new.js file to create a new project.
 import { Command } from "commander";
 import { createNewProject } from "../src/commands/new.js";
+import { addModule } from "../src/commands/add.js";
+import { runDoctor } from "../src/commands/doctor.js";
+import { createModuleScaffold } from "../src/commands/create-module.js";
+import { listPresets } from "../src/commands/presets.js";
 
 const program = new Command();
-program.command("new <projectname>").action((projectname) => {
-  createNewProject(projectname);
-});
+
+program
+  .name("backql")
+  .description("CLI tool & framework to scaffold and compose backend projects")
+  .version("0.1.0-alpha.1");
+
+program
+  .command("new [projectname]")
+  .description("Scaffold a new backend project")
+  .action(async (projectname) => {
+    await createNewProject(projectname);
+  });
+
+program
+  .command("add <modulename>")
+  .description("Inject a modular add-on into an existing project")
+  .action(async (modulename) => {
+    await addModule(modulename);
+  });
+
+program
+  .command("create-module <modulename>")
+  .description("Generate a new BackQL module scaffold")
+  .action(async (modulename) => {
+    await createModuleScaffold(modulename);
+  });
+
+program
+  .command("presets")
+  .description("List available pre-configured project architecture presets")
+  .action(async () => {
+    await listPresets();
+  });
+
+program
+  .command("doctor")
+  .description("Run BackQL system health diagnostics")
+  .action(async () => {
+    await runDoctor();
+  });
+
 program.parse();

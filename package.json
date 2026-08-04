@@ -1,18 +1,37 @@
 {
   "name": "backql",
-  "version": "1.0.0",
-  "description": "",
-  "license": "ISC",
+  "version": "0.1.0-alpha.1",
+  "description": "Composable backend scaffolding CLI & platform",
+  "license": "MIT",
   "author": "Mohd Saif",
   "type": "module",
   "main": "index.js",
   "bin": {
     "backql": "./bin/index.js"
   },
+  "files": [
+    "bin",
+    "src",
+    "docs",
+    "ARCHITECTURE.md",
+    "LICENSE",
+    "README.md"
+  ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node tests/scaffold.test.js"
   },
+  "keywords": [
+    "cli",
+    "backend",
+    "express",
+    "scaffold",
+    "generator",
+    "nodejs",
+    "architecture",
+    "pipeline"
+  ],
   "dependencies": {
+    "@inquirer/prompts": "^8.5.2",
     "commander": "^15.0.0",
     "fs-extra": "^11.4.0"
   }

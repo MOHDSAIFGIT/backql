@@ -1,0 +1,31 @@
+{
+  "name": "mongodb",
+  "version": "1.0.0",
+  "description": "MongoDB Database Connection Module (Mongoose)",
+  "compatibility": {
+    "frameworks": ["express"],
+    "languages": ["javascript", "typescript"]
+  },
+  "dependencies": {
+    "mongoose": "^8.4.0"
+  },
+  "devDependencies": {},
+  "files": [
+    {
+      "source": "config/db.js",
+      "target": "src/config/db.js"
+    }
+  ],
+  "injections": [
+    {
+      "file": "src/server.js",
+      "marker": "// @backql:imports",
+      "code": "import { connectDB } from \"./config/db.js\";"
+    },
+    {
+      "file": "src/server.js",
+      "marker": "// @backql:startup",
+      "code": "await connectDB();"
+    }
+  ]
+}

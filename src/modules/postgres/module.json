@@ -1,0 +1,31 @@
+{
+  "name": "postgres",
+  "version": "1.0.0",
+  "description": "PostgreSQL Database Connection Module (pg)",
+  "compatibility": {
+    "frameworks": ["express"],
+    "languages": ["javascript", "typescript"]
+  },
+  "dependencies": {
+    "pg": "^8.11.5"
+  },
+  "devDependencies": {},
+  "files": [
+    {
+      "source": "config/db.js",
+      "target": "src/config/db.js"
+    }
+  ],
+  "injections": [
+    {
+      "file": "src/server.js",
+      "marker": "// @backql:imports",
+      "code": "import { connectDB } from \"./config/db.js\";"
+    },
+    {
+      "file": "src/server.js",
+      "marker": "// @backql:startup",
+      "code": "await connectDB();"
+    }
+  ]
+}
